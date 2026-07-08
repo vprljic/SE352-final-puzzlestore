@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<body>
+
+<div layout:fragment="content">
+<div class="container">
+    <div class="account-layout">
+
+        <aside class="account-sidebar">
+            <h3>My Account</h3>
+            <nav class="account-nav">
+                <a th:href="@{/account}">Profile Details</a>
+                <a th:href="@{/account/orders}" class="active">Order History</a>
+            </nav>
+        </aside>
+
+        <main class="account-content">
+            <h2>Order History</h2>
+
+            <div th:if="${#lists.isEmpty(orders)}" class="empty-state">
+                <p>You haven't placed any orders yet.</p>
+                <a th:href="@{/products}" class="btn btn-primary mt-2">Start Shopping</a>
+            </div>
+
+            <div th:unless="${#lists.isEmpty(orders)}" class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th>Order Number</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Total</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="order : ${orders}">
+                        <td th:text="${order.orderNumber}">ORD-123</td>
+                        <td th:text="${#temporals.format(order.orderDateTime, 'MMM dd, yyyy HH:mm')}">Date</td>
+                        <td>
+                            <span class="status-badge alert-success" th:text="${order.status}">PAID</span>
+                        </td>
+                        <td th:text="${'$' + order.totalAmount}">$0.00</td>
+                        <td>
+                            <a th:href="@{'/account/orders/' + ${order.orderNumber}}" class="btn btn-secondary btn-sm">View Details</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+    </div>
+</div><!-- /.container -->
+</div>
+
+</body>
+</html>

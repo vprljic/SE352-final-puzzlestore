@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{layout}">
+<body>
+
+<div layout:fragment="content">
+<div class="container">
+
+    <div class="catalog-header">
+        <h2>Products (<span th:text="${productCount}">0</span>)</h2>
+
+        <div sec:authorize="hasRole('ADMIN')">
+            <a th:href="@{/products/new}" class="btn btn-primary">Add Product</a>
+        </div>
+    </div>
+
+    <div class="search-filters">
+        <form th:action="@{/products}" method="get" class="filter-form">
+            <input type="text" name="keyword" placeholder="Search..." th:value="${keyword}">
+
+            <select name="category">
+                <option value="">All Categories</option>
+                <option th:each="cat : ${categories}"
+                        th:value="${cat}"
+                        th:text="${cat}"
+                        th:selected="${cat == selectedCategory}"></option>
+            </select>
+
+            <select name="difficulty">
+                <option value="">All Difficulties</option>
+                <option th:each="diff : ${difficulties}"
+                        th:value="${diff}"
+                        th:text="${diff}"
+                        th:selected="${diff == selectedDifficulty}"></option>
+            </select>
+
+            <input type="number" step="0.01" name="minPrice" placeholder="Min Price" th:value="${minPrice}">
+            <input type="number" step="0.01" name="maxPrice" placeholder="Max Price" th:value="${maxPrice}">
+
+            <button type="submit" class="btn btn-secondary">Search</button>
+            <a th:href="@{/products}" class="btn btn-text">Clear</a>
+        </form>
+    </div>
+
+    <div class="product-grid">
+        <div th:each="product : ${products}" class="product-card" th:classappend="${!product.active} ? 'inactive-item' : ''">
+
+            <img th:src="@{'/product-images/' + ${product.productCode} + '-01.jpg'}" alt="Product Image" class="card-img"
+                 onerror="this.src='/product-images/default.jpg'">
+
+            <h3 th:text="${product.name}">Puzzle Name</h3>
+
+            <div sec:authorize="hasRole('ADMIN')" th:if="${!product.active}" class="status-badge alert-danger">
+                Inactive
+            </div>
+
+            <p class="manufacturer" th:text="${product.manufacturer.name}">Manufacturer</p>
+            <p class="description" th:text="${product.shortDescription}">Short description</p>
+
+            <div class="product-meta">
+                <span class="price" th:text="${'$' + product.price}">$0.00</span>
+                <span class="category" th:text="${product.category + ' | ' + product.difficulty}">Category | Difficulty</span>
+            </div>
+
+            <div class="card-actions">
+                <a th:href="@{'/products/' + ${product.id}}" class="btn btn-primary">View Details</a>
+
+                <a sec:authorize="hasRole('ADMIN')" th:href="@{'/products/' + ${product.id} + '/edit'}" class="btn btn-secondary">Edit</a>
+            </div>
+        </div>
+
+        <div th:if="${#lists.isEmpty(products)}" class="empty-state">
+            <p>No products found matching your criteria.</p>
+        </div>
+    </div>
+
+</div><!-- /.container -->
+</div>
+
+</body>
+</html>

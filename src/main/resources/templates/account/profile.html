@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<body>
+
+<div layout:fragment="content">
+<div class="container">
+    <div class="account-layout">
+
+        <aside class="account-sidebar">
+            <h3>My Account</h3>
+            <nav class="account-nav">
+                <a th:href="@{/account}" class="active">Profile Details</a>
+                <a th:href="@{/account/edit}">Edit Profile</a>
+                <a th:href="@{/account/change-password}">Change Password</a>
+                <a th:href="@{/account/orders}">Order History</a>
+            </nav>
+        </aside>
+
+        <main class="account-content">
+            <h2>Profile Details</h2>
+            <div class="account-card">
+                <div class="info-group">
+                    <label>First Name</label>
+                    <p th:text="${user.firstName}">John</p>
+                </div>
+                <div class="info-group">
+                    <label>Last Name</label>
+                    <p th:text="${user.lastName}">Doe</p>
+                </div>
+                <div class="info-group">
+                    <label>Email Address</label>
+                    <p th:text="${user.email}">john.doe@example.com</p>
+                </div>
+                <div class="info-group">
+                    <label>Account Role</label>
+                    <p th:text="${user.role.name}">ROLE_CUSTOMER</p>
+                </div>
+
+                <div style="display: flex; gap: 10px; margin-top: 1rem;">
+                    <a th:href="@{/account/edit}" class="btn btn-secondary">Edit Profile</a>
+                    <a th:href="@{/account/change-password}" class="btn btn-secondary">Change Password</a>
+                </div>
+            </div>
+        </main>
+
+    </div>
+</div><!-- /.container -->
+</div>
+
+</body>
+</html>

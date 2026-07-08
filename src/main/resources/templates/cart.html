@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<body>
+
+<div layout:fragment="content">
+<div class="container">
+    <h2>Your Cart</h2>
+
+    <div th:if="${#lists.isEmpty(cartItems)}" class="empty-state">
+        <p>Your cart is currently empty.</p>
+        <a th:href="@{/products}" class="btn btn-primary mt-2">Browse Puzzles</a>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(cartItems)}" class="cart-container">
+
+        <div class="cart-items-section">
+            <div th:each="item : ${cartItems}" class="cart-item-row">
+                <img th:src="@{'/product-images/' + ${item.product.productCode} + '-01.jpg'}" alt="Product Image" class="cart-thumb"
+                     onerror="this.src='/product-images/default.jpg'">
+
+                <div class="cart-item-details">
+                    <h3 th:text="${item.product.name}">Product Name</h3>
+                    <p class="text-muted" th:text="${'Category: ' + item.product.category + ' | Difficulty: ' + item.product.difficulty}">Meta</p>
+                    <p class="price" th:text="${'$' + item.product.price}">$0.00</p>
+                </div>
+
+                <div class="cart-item-actions">
+                    <form th:action="@{/cart/update}" method="post" class="inline-form">
+                        <input type="hidden" name="productId" th:value="${item.product.id}">
+                        <input type="number" name="quantity" th:value="${item.quantity}" min="1" max="10" class="qty-input">
+                        <button type="submit" class="btn btn-secondary btn-sm">Update</button>
+                    </form>
+
+                    <form th:action="@{/cart/remove}" method="post" class="inline-form">
+                        <input type="hidden" name="productId" th:value="${item.product.id}">
+                        <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+                    </form>
+                </div>
+
+                <div class="cart-item-total">
+                    <strong>Line Total:</strong>
+                    <span th:text="${'$' + item.lineTotal}">$0.00</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="order-summary-section">
+            <h3>Order Summary</h3>
+            <hr>
+            <div class="summary-row">
+                <span>Subtotal:</span>
+                <span th:text="${'$' + subtotal}">$0.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Estimated Tax:</span>
+                <span th:text="${'$' + estimatedTax}">$0.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Estimated Shipping:</span>
+                <span th:text="${estimatedShipping == 0 ? 'FREE' : '$' + estimatedShipping}">$8.99</span>
+            </div>
+
+            <div th:if="${qualifiesForFreeShipping}" class="alert alert-success mt-2 p-1 text-center" style="font-size: 0.9rem;">
+                You qualified for free shipping!
+            </div>
+
+            <hr>
+            <div class="summary-row summary-total">
+                <span>Total:</span>
+                <span th:text="${'$' + estimatedTotal}">$0.00</span>
+            </div>
+
+            <a th:href="@{/checkout}" class="btn btn-primary btn-block mt-2">Proceed to Checkout</a>
+            <a th:href="@{/products}" class="btn btn-text btn-block mt-2 text-center">Continue Shopping</a>
+        </div>
+
+    </div>
+</div><!-- /.container -->
+</div>
+
+</body>
+</html>

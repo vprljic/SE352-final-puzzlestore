@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<body>
+
+<div layout:fragment="content">
+<div class="container">
+    <div class="breadcrumb mb-2">
+        <a th:href="@{/cart}" class="btn btn-text">&larr; Back to Cart</a>
+    </div>
+
+    <h2>Checkout</h2>
+
+    <div class="cart-container mt-2">
+
+        <div class="checkout-form-section">
+            <form th:action="@{/checkout}" th:object="${checkoutSubmission}" method="post">
+
+                <h3>Shipping Information</h3>
+                <div class="form-row">
+                    <div class="form-group flex-1">
+                        <label for="shippingName">Full Name</label>
+                        <input type="text" id="shippingName" th:field="*{shippingName}" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group flex-1">
+                        <label for="addressLine1">Address Line 1</label>
+                        <input type="text" id="addressLine1" th:field="*{addressLine1}" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group flex-1">
+                        <label for="addressLine2">Address Line 2 (Optional)</label>
+                        <input type="text" id="addressLine2" th:field="*{addressLine2}">
+                    </div>
+                </div>
+                <div class="form-row form-row-3">
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" th:field="*{city}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <input type="text" id="state" th:field="*{state}" required maxlength="2" placeholder="IL">
+                    </div>
+                    <div class="form-group">
+                        <label for="zip">ZIP Code</label>
+                        <input type="text" id="zip" th:field="*{zip}" required maxlength="10">
+                    </div>
+                </div>
+
+                <hr class="my-2">
+
+                <h3>Payment Information</h3>
+                <div class="form-row">
+                    <div class="form-group flex-1">
+                        <label for="cardholderName">Cardholder Name</label>
+                        <input type="text" id="cardholderName" th:field="*{paymentRequest.cardholderName}" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group flex-1">
+                        <label for="cardNumber">Card Number</label>
+                        <input type="text" id="cardNumber" th:field="*{paymentRequest.cardNumber}" required minlength="13" maxlength="19" placeholder="0000 0000 0000 0000">
+                    </div>
+                </div>
+                <div class="form-row form-row-3">
+                    <div class="form-group">
+                        <label for="expMonth">Expiration Month (MM)</label>
+                        <input type="text" id="expMonth" th:field="*{paymentRequest.expirationMonth}" required maxlength="2" placeholder="12">
+                    </div>
+                    <div class="form-group">
+                        <label for="expYear">Expiration Year (YYYY)</label>
+                        <input type="text" id="expYear" th:field="*{paymentRequest.expirationYear}" required maxlength="4" placeholder="2028">
+                    </div>
+                    <div class="form-group">
+                        <label for="cvv">CVV</label>
+                        <input type="text" id="cvv" th:field="*{paymentRequest.cvv}" required minlength="3" maxlength="4" placeholder="123">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block mt-2">Place Order</button>
+            </form>
+        </div>
+
+        <div class="order-summary-section">
+            <h3>Order Summary</h3>
+            <hr>
+
+            <div class="checkout-items-preview mb-2">
+                <div th:each="item : ${cartItems}" class="checkout-preview-row">
+                    <span th:text="${item.product.name + ' (x' + item.quantity + ')'}">Item Name</span>
+                    <span th:text="${'$' + item.lineTotal}">$0.00</span>
+                </div>
+            </div>
+
+            <hr>
+            <div class="summary-row">
+                <span>Subtotal:</span>
+                <span th:text="${'$' + subtotal}">$0.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Tax:</span>
+                <span th:text="${'$' + estimatedTax}">$0.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping:</span>
+                <span th:text="${estimatedShipping == 0 ? 'FREE' : '$' + estimatedShipping}">$8.99</span>
+            </div>
+            <hr>
+            <div class="summary-row summary-total">
+                <span>Total:</span>
+                <span th:text="${'$' + estimatedTotal}">$0.00</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+</div>
+
+</body>
+</html>

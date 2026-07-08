@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<body>
+
+<div layout:fragment="content">
+
+    <section class="hero-section">
+        <div class="hero-left">
+            <p class="hero-label">HANDCRAFTED WOODEN PUZZLE STORE</p>
+            <h1 class="hero-headline">Beautiful puzzles built<br>to challenge, display,<br>and enjoy.</h1>
+            <p class="hero-sub">Discover mechanical builds, decorative pieces, and gift-worthy wooden puzzles designed for curious minds and careful hands.</p>
+
+            <div class="hero-filters">
+                <a th:href="@{/products}" class="btn-hero-outline">All Puzzles</a>
+                <a th:href="@{/products(difficulty=HARD)}" class="btn-hero-outline">Hard Puzzles</a>
+                <a th:href="@{/products(difficulty=MEDIUM)}" class="btn-hero-outline">Medium Puzzles</a>
+                <a th:href="@{/products(difficulty=EASY)}" class="btn-hero-outline">Easy Puzzles</a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat-box">
+                    <span class="stat-number" th:text="${totalProductCount}">30</span>
+                    <span class="stat-label">Products</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">7</span>
+                    <span class="stat-label">Categories</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">Difficulty Levels</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <div class="why-card">
+                <h3>Why Gearwood?</h3>
+                <ul>
+                    <li>Precision-cut wooden puzzle designs</li>
+                    <li>Difficulty levels for casual and expert builders</li>
+                    <li>Great for gifts, display shelves, and collectors</li>
+                    <li>Detailed product pages with multiple images</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <div class="home-content">
+
+        <section class="home-section">
+            <p class="section-label-dark">SHOP BY CATEGORY</p>
+            <h2 class="section-heading">Find the style that fits your interest</h2>
+            <div class="category-grid">
+                <a th:href="@{/products(category=MECHANICAL)}" class="category-card">
+                    <h4>Mechanical</h4>
+                    <p>Moving parts, interlocking components, and satisfying assembly.</p>
+                </a>
+                <a th:href="@{/products(category=HISTORICAL)}" class="category-card">
+                    <h4>Historical</h4>
+                    <p>Models inspired by classic structures, eras, and designs.</p>
+                </a>
+                <a th:href="@{/products(category=NAUTICAL)}" class="category-card">
+                    <h4>Nautical</h4>
+                    <p>Ships, sea-inspired models, and maritime-themed builds.</p>
+                </a>
+                <a th:href="@{/products(category=SCI_FI)}" class="category-card">
+                    <h4>Sci-Fi</h4>
+                    <p>Futuristic forms and imaginative builds for puzzle fans.</p>
+                </a>
+                <a th:href="@{/products(category=FANTASY)}" class="category-card">
+                    <h4>Fantasy</h4>
+                    <p>Magical themes, imaginative silhouettes, and display-worthy pieces.</p>
+                </a>
+                <a th:href="@{/products(category=ARCHITECTURE)}" class="category-card">
+                    <h4>Architecture</h4>
+                    <p>Buildable structures and landmark-inspired puzzle models.</p>
+                </a>
+                <a th:href="@{/products(category=DECORATIVE)}" class="category-card">
+                    <h4>Decorative</h4>
+                    <p>Puzzles that look just as good on a shelf as they do in progress.</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="home-section">
+            <div class="featured-header">
+                <div>
+                    <p class="section-label-dark">FEATURED</p>
+                    <h2 class="section-heading" style="margin-bottom:0;">Popular puzzles to start with</h2>
+                </div>
+                <a th:href="@{/products}" class="btn btn-secondary">View all products</a>
+            </div>
+
+            <div class="product-grid mt-2">
+                <div th:each="product : ${featuredProducts}" class="product-card">
+                    <a th:href="@{'/products/' + ${product.id}}">
+                        <img th:src="@{'/product-images/' + ${product.productCode} + '-01.jpg'}"
+                             th:alt="${product.name}"
+                             class="card-img"
+                             onerror="this.src='/product-images/default.jpg'">
+                    </a>
+                    <h3 th:text="${product.name}">Puzzle Name</h3>
+                    <p class="manufacturer" th:text="${product.manufacturer.name}">Manufacturer</p>
+                    <div class="product-meta">
+                        <span class="price" th:text="${'$' + product.price}">$0.00</span>
+                        <a th:href="@{'/products/' + ${product.id}}" class="btn btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+</div>
+
+</body>
+</html>

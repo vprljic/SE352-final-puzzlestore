@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<body>
+
+<div layout:fragment="content">
+<div class="container">
+    <div class="account-layout">
+
+        <aside class="account-sidebar">
+            <h3>My Account</h3>
+            <nav class="account-nav">
+                <a th:href="@{/account}">Profile Details</a>
+                <a th:href="@{/account/edit}" class="active">Edit Profile</a>
+                <a th:href="@{/account/change-password}">Change Password</a>
+                <a th:href="@{/account/orders}">Order History</a>
+            </nav>
+        </aside>
+
+        <main class="account-content">
+            <h2>Edit Profile</h2>
+            <div class="account-card">
+                <form th:action="@{/account/edit}" method="post" class="admin-form">
+
+                    <div class="form-row">
+                        <div class="form-group flex-1">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" name="firstName"
+                                   th:value="${user.firstName}" required placeholder="First name">
+                        </div>
+                        <div class="form-group flex-1">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" name="lastName"
+                                   th:value="${user.lastName}" required placeholder="Last name">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" th:value="${user.email}" disabled
+                               title="Email address cannot be changed.">
+                        <small style="color: #888;">Email address cannot be changed.</small>
+                    </div>
+
+                    <div class="form-actions mt-2" style="display: flex; gap: 15px;">
+                        <button type="submit" class="btn btn-primary" style="flex: 2;">Save Changes</button>
+                        <a th:href="@{/account}" class="btn btn-secondary" style="flex: 1; text-align: center;">Cancel</a>
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="account-card mt-2">
+                <p>Want to update your password?
+                    <a th:href="@{/account/change-password}">Change Password</a>
+                </p>
+            </div>
+        </main>
+
+    </div>
+</div><!-- /.container -->
+</div>
+
+</body>
+</html>

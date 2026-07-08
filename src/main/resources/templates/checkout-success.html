@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<body>
+
+<div layout:fragment="content" class="auth-container">
+    <div class="auth-card" style="text-align: center; max-width: 600px;">
+        <h2 style="color: #28a745;">Thank you for your order!</h2>
+        <p class="mt-2">Your payment was approved and your order has been placed successfully.</p>
+
+        <div class="alert alert-success mt-2">
+            <strong>Order Number:</strong> <span th:text="${orderNumber}">ORD-XXXXX</span>
+        </div>
+
+        <div class="card-actions mt-2" style="justify-content: center; margin-top: 2rem;">
+            <a th:href="@{/account/orders}" class="btn btn-secondary">View Order History</a>
+            <a th:href="@{/products}" class="btn btn-primary">Continue Shopping</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

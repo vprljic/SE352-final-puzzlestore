@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<body>
+
+<div layout:fragment="content">
+<div class="container">
+    <div class="breadcrumb mb-2">
+        <a th:href="@{/account/orders}" class="btn btn-text">&larr; Back to Orders</a>
+    </div>
+
+    <div class="order-details-header">
+        <h2>Order <span th:text="${order.orderNumber}">#ORD-123</span></h2>
+        <p class="text-muted">Placed on <span th:text="${#temporals.format(order.orderDateTime, 'MMMM dd, yyyy')}">Date</span></p>
+    </div>
+
+    <div class="cart-container mt-2">
+        <div class="cart-items-section">
+            <h3>Items Purchased</h3>
+            <table class="data-table mt-2">
+                <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Price (At time of purchase)</th>
+                    <th>Qty</th>
+                    <th>Line Total</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="item : ${order.orderedItems}">
+                    <td th:text="${item.historicalProductName}">Puzzle Name</td>
+                    <td th:text="${'$' + item.historicalUnitPrice}">$0.00</td>
+                    <td th:text="${item.quantity}">1</td>
+                    <td th:text="${'$' + item.lineTotal}">$0.00</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="order-summary-section">
+            <h3>Summary</h3>
+            <hr>
+            <div class="summary-row">
+                <span>Subtotal:</span>
+                <span th:text="${'$' + order.subtotal}">$0.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Tax:</span>
+                <span th:text="${'$' + order.taxAmount}">$0.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping:</span>
+                <span th:text="${order.shippingAmount == 0 ? 'FREE' : '$' + order.shippingAmount}">$0.00</span>
+            </div>
+            <hr>
+            <div class="summary-row summary-total">
+                <span>Total Paid:</span>
+                <span th:text="${'$' + order.totalAmount}">$0.00</span>
+            </div>
+
+            <h3 class="mt-2">Shipping To</h3>
+            <hr>
+            <div class="shipping-address-display">
+                <p th:text="${order.shippingName}">Name</p>
+                <p th:text="${order.shippingAddressLine1}">Line 1</p>
+                <p th:if="${order.shippingAddressLine2 != null and !order.shippingAddressLine2.isEmpty()}" th:text="${order.shippingAddressLine2}">Line 2</p>
+                <p th:text="${order.shippingCity + ', ' + order.shippingState + ' ' + order.shippingZip}">City, State Zip</p>
+            </div>
+
+            <h3 class="mt-2">Payment</h3>
+            <hr>
+            <p><strong>Status:</strong> <span th:text="${order.status}">PAID</span></p>
+            <p class="text-muted" style="font-size: 0.8rem;">Trans ID: <span th:text="${order.transactionId}">ID</span></p>
+        </div>
+    </div>
+</div><!-- /.container -->
+</div>
+
+</body>
+</html>
